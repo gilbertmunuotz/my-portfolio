@@ -15,8 +15,12 @@ export default function Page() {
       <main>
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
 
-          {/* Hero Section */}
-          <section className="grid min-h-[calc(100vh-5rem)] items-center gap-12 py-16 lg:grid-cols-2">
+          {/* Hero Section (target of the "About" nav link) */}
+          <section
+            id="about"
+            aria-labelledby="hero-heading"
+            className="grid items-center gap-12 py-12 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-2 lg:gap-16 lg:py-20"
+          >
 
             <HomeComponent />
 
