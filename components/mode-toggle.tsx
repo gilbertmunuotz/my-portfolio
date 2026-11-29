@@ -1,26 +1,24 @@
 "use client"
 
-import * as React from "react"
+import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import { Button } from "@/components/ui/button"
 
+const subscribe = () => () => { }
+
 export function ModeToggle() {
   const { setTheme, resolvedTheme } = useTheme()
-  const [mounted, setMounted] = React.useState(false)
-
-  React.useEffect(() => {
-    setMounted(true)
-  }, [])
+  const mounted = useSyncExternalStore(subscribe, () => true, () => false)
 
   const isDark = resolvedTheme === "dark"
 
   return (
     <Button
       variant="ghost"
-      size="icon"
+      size="icon-lg"
       type="button"
-      className="relative rounded-full border-0 shadow-none hover:bg-accent cursor-pointer"
+      className="relative cursor-pointer rounded-full text-muted-foreground hover:text-foreground disabled:opacity-100"
       disabled={!mounted}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       onClick={() => setTheme(isDark ? "light" : "dark")}

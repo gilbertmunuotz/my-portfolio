@@ -7,47 +7,25 @@ import { techStack } from "@/lib/data/tech-stack"
 
 export default function ExperienceTimeline() {
   return (
-    <Section
-      id="journey"
-      aria-labelledby="journey-heading"
-      className="scroll-mt-20"
-    >
+    <Section id="journey" aria-labelledby="journey-heading">
       <SectionHeader
         id="journey-heading"
         title="Professional"
         accent="Journey"
       />
 
-      <div className="relative grid gap-16 md:grid-cols-2">
-
+      <div className="relative grid gap-12 md:grid-cols-2 md:gap-16">
         <div>
-          <h3
-            className="
-              my-4
-              font-mono
-              text-xs
-              font-medium
-              uppercase
-              tracking-[0.2em]
-              text-muted-foreground
-            "
-          >
+          <h3 className="mb-4 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
             Core Technologies
           </h3>
 
-          <StaggerList className="flex flex-wrap gap-3">
+          <StaggerList className="flex flex-wrap gap-2.5">
             {techStack.map((tech) => (
               <Badge
                 key={tech}
                 variant="outline"
-                className="
-                  px-3
-                  py-1.5
-                  font-mono
-                  text-xs
-                  font-medium
-                  tracking-tight
-                "
+                className="rounded-full border-border bg-card px-2.5 py-1 font-mono text-xs font-normal text-foreground"
               >
                 {tech}
               </Badge>
@@ -55,94 +33,46 @@ export default function ExperienceTimeline() {
           </StaggerList>
         </div>
 
-
         <div className="relative">
-
           <div
             className="absolute left-3 top-0 h-full w-px bg-border"
             aria-hidden
           />
 
-
-          <div className="space-y-12">
-
+          <div className="space-y-10 md:space-y-12">
             {experiences.map((exp, index) => (
               <Reveal
                 key={exp.id}
                 delay={index * 0.08}
                 className="relative pl-10"
               >
-
                 <span
-                  className="
-                    absolute
-                    left-0
-                    top-1.5
-                    h-6
-                    w-6
-                    rounded-full
-                    border-2
-                    border-brand
-                    bg-background
-                  "
+                  className="absolute left-0 top-1.5 size-6 rounded-full border-2 border-brand bg-background"
                   aria-hidden
                 />
 
-
-                <p
-                  className="
-                    font-mono
-                    text-xs
-                    font-medium
-                    uppercase
-                    tracking-wider
-                    text-brand
-                  "
-                >
+                <p className="meta uppercase tracking-wider text-brand">
                   {exp.year}
                 </p>
 
-
-                <h4
-                  className="
-                    mt-1
-                    text-base
-                    font-semibold
-                    tracking-tight
-                  "
-                >
-                  {exp.role}
-                </h4>
-
+                <h3 className="type-card-title mt-1">{exp.role}</h3>
 
                 {exp.url ? (
                   <a
                     href={exp.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="
-                      text-sm
-                      text-brand
-                      underline-offset-2
-                      transition-opacity
-                      hover:opacity-90
-                    "
+                    className="rounded-sm text-[0.9375rem] text-brand decoration-brand/40 underline-offset-4 transition-colors hover:decoration-brand"
                   >
                     {exp.company}
                   </a>
                 ) : (
-                  <p className="text-sm text-muted-foreground">
-                    {exp.company}
-                  </p>
+                  <p className="type-body">{exp.company}</p>
                 )}
-
               </Reveal>
             ))}
-
           </div>
-
         </div>
-
       </div>
     </Section>
   )

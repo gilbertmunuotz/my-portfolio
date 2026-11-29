@@ -19,11 +19,7 @@ const iconMap = {
 
 export default function Services() {
   return (
-    <Section
-      id="services"
-      aria-labelledby="services-heading"
-      className="scroll-mt-20"
-    >
+    <Section id="services" aria-labelledby="services-heading">
       <SectionHeader
         id="services-heading"
         title="Technical"
@@ -42,56 +38,27 @@ export default function Services() {
                   flex
                   h-full
                   flex-col
-                  transition-[transform,box-shadow]
+                  transition-[transform,border-color]
                   duration-300
                   ease-out
                   hover:-translate-y-1
-                  hover:shadow-md
+                  hover:border-brand/40
+                  motion-reduce:transition-none
+                  motion-reduce:hover:translate-y-0
                 "
               >
                 <CardHeader className="flex flex-row items-start gap-4">
-                  <div
-                    className="
-                      flex
-                      h-10
-                      w-10
-                      shrink-0
-                      items-center
-                      justify-center
-                      rounded-xl
-                      bg-brand/10
-                    "
-                  >
-                    <Icon
-                      className="h-5 w-5 text-brand"
-                      aria-hidden
-                    />
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-subtle">
+                    <Icon className="size-5 text-brand" aria-hidden />
                   </div>
 
-                  <CardTitle
-                    className="
-                      pt-1
-                      text-lg
-                      font-semibold
-                      tracking-tight
-                    "
-                  >
+                  <CardTitle className="type-card-title pt-2">
                     {s.title}
                   </CardTitle>
                 </CardHeader>
 
-
                 <CardContent className="flex flex-1">
-                  <p
-                    className="
-                      text-sm
-                      leading-6
-                      text-muted-foreground
-                      sm:text-[15px]
-                    "
-                  >
-                    {s.description}
-                  </p>
+                  <p className="type-body">{s.description}</p>
                 </CardContent>
               </Card>
             </Reveal>

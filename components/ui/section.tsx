@@ -6,7 +6,7 @@ export function Section({
   className,
   ...props
 }: React.ComponentProps<"section">) {
-  return <section className={cn("py-16 md:py-24", className)} {...props} />
+  return <section className={cn("section-spacing", className)} {...props} />
 }
 
 type SectionHeaderProps = {
@@ -25,13 +25,11 @@ export function SectionHeader({
   className,
 }: SectionHeaderProps) {
   return (
-    <div className={cn("mb-12", className)}>
-      <h2 id={id} className="text-3xl font-bold tracking-tight">
-        {title} <span className="text-brand">{accent}</span>
+    <div className={cn("mb-10 md:mb-14", className)}>
+      <h2 id={id} className="type-title scroll-mt-8">
+        {title} <span className="text-brand italic">{accent}</span>
       </h2>
-      {description ? (
-        <p className="text-muted-foreground mt-4 text-base">{description}</p>
-      ) : null}
+      {description ? <p className="type-lead mt-4">{description}</p> : null}
     </div>
   )
 }

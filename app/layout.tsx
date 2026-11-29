@@ -1,11 +1,21 @@
-import type { Metadata } from "next";
-import "./globals.css";
+import type { Metadata, Viewport } from "next";
+import "@/app/globals.css";
 import { ThemeProvider } from "@/components/theme-provider"
 import { MotionProvider } from "@/components/motion-provider"
 import { GeistMono } from "geist/font/mono"
 import { GeistSans } from "geist/font/sans"
+import { Instrument_Serif } from "next/font/google"
 import Script from "next/script"
 
+// Display serif: used selectively (name, major section headings).
+// Instrument Serif ships a single weight (400) plus an italic.
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+})
 
 export const metadata: Metadata = {
   title: "Gilbert Munuo | Full-Stack Developer",
@@ -43,11 +53,20 @@ export const metadata: Metadata = {
   },
 };
 
+// Colors the mobile browser UI (address bar) to match the page background.
+// Note: this follows the OS color scheme, not the in-page theme toggle.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FAF9F5" },
+    { media: "(prefers-color-scheme: dark)", color: "#1F1E1D" },
+  ],
+};
+
 export default function RootLayout({ children, }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      className={`${GeistSans.variable} ${GeistMono.variable}`}
+      className={`${GeistSans.variable} ${GeistMono.variable} ${instrumentSerif.variable}`}
       suppressHydrationWarning
     >
       <body>

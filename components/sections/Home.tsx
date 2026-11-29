@@ -4,11 +4,13 @@ import { m, type Variants } from "framer-motion"
 import { ArrowDown } from "lucide-react"
 import { TypeAnimation } from "react-type-animation"
 
+import { Button } from "@/components/ui/button"
+
 const container: Variants = {
   hidden: {},
   show: {
     transition: {
-      staggerChildren: 0.15,
+      staggerChildren: 0.12,
     },
   },
 }
@@ -16,141 +18,83 @@ const container: Variants = {
 const item: Variants = {
   hidden: {
     opacity: 0,
-    y: 20,
+    y: 16,
   },
   show: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.6,
+      duration: 0.5,
       ease: "easeOut",
     },
   },
 }
 
+const roles = [
+  "Software Engineer..",
+  "Full Stack Developer..",
+  "AI Engineer...",
+  "ML Enthusiast...",
+]
+
+const typingSequence = roles.flatMap((role) => [role, 2000])
+
 export default function Home() {
   return (
-    <m.section
-      id="about"
-      className="flex h-full flex-col justify-center"
+    <m.div
+      className="flex flex-col justify-center"
       variants={container}
       initial="hidden"
       animate="show"
     >
-      <m.span
-        variants={item}
-        className="
-          font-mono
-          text-sm
-          font-medium
-          uppercase
-          tracking-[0.2em]
-          text-brand
-          sm:text-base
-        "
-      >
-        👋 Hi, I&apos;m
-      </m.span>
+      <m.p variants={item} className="eyebrow inline-flex items-center gap-2">
+        <span aria-hidden="true" className="text-base leading-none">
+          👋
+        </span>
+        Hi, I&apos;m
+      </m.p>
 
-
-      <m.h1
-        variants={item}
-        className="
-          mt-4
-          text-6xl
-          font-extrabold
-          leading-[0.95]
-          tracking-[-0.05em]
-          sm:text-7xl
-          lg:text-8xl
-        "
-      >
+      <m.h1 id="hero-heading" variants={item} className="type-display mt-5">
         Gilbert
       </m.h1>
 
-
-      <m.h2
-        variants={item}
-        className="
-          mt-6
-          font-mono
-          text-xl
-          font-medium
-          tracking-tight
-          text-muted-foreground
-          sm:text-2xl
-        "
-      >
-        <TypeAnimation
-          sequence={[
-            "Software Engineer..",
-            2000,
-            "Full Stack Developer..",
-            2000,
-            "AI Engineer...",
-            2000,
-            "ML Enthusiast...",
-            2000,
-          ]}
-          wrapper="span"
-          speed={50}
-          repeat={Infinity}
-          cursor={true}
-        />
-      </m.h2>
-
-
       <m.p
         variants={item}
-        className="
-          mt-8
-          max-w-xl
-          text-base
-          leading-7
-          text-muted-foreground
-          sm:text-lg
-          sm:leading-8
-        "
+        className="mt-5 min-h-8 text-xl text-foreground sm:text-2xl"
       >
+        <span className="sr-only">
+          Software Engineer, Full Stack Developer, AI Engineer and ML
+          Enthusiast
+        </span>
+
+        {/* Animated roles: hidden from assistive tech and for reduced-motion users */}
+        <span aria-hidden="true" className="motion-reduce:hidden">
+          <TypeAnimation
+            sequence={typingSequence}
+            wrapper="span"
+            speed={50}
+            repeat={Infinity}
+            cursor={true}
+          />
+        </span>
+        <span aria-hidden="true" className="hidden motion-reduce:inline">
+          Software Engineer
+        </span>
+      </m.p>
+
+      <m.p variants={item} className="type-lead mt-6">
         I build scalable web, mobile, and AI-powered applications focused on
         performance, usability, and solving real-world problems.
       </m.p>
 
-
-      <m.div
-        variants={item}
-        whileHover={{ y: -3 }}
-        className="mt-10"
-      >
-        <a
-          href="#projects"
-          className="
-            group
-            inline-flex
-            items-center
-            gap-2
-            rounded-full
-            bg-brand
-            px-7
-            py-3
-            text-sm
-            font-semibold
-            tracking-tight
-            text-white
-            shadow-lg
-            transition-all
-            hover:scale-105
-          "
-        >
-          Explore My Work
-
-          <ArrowDown
-            size={18}
-            className="transition-transform group-hover:translate-y-1"
-          />
-        </a>
+      <m.div variants={item} className="mt-8 sm:mt-10">
+        <Button asChild variant="brand" size="xl" className="group">
+          <a href="#projects">
+            Explore My Work
+            <ArrowDown className="transition-transform group-hover:translate-y-0.5" />
+          </a>
+        </Button>
       </m.div>
-
-    </m.section>
+    </m.div>
   )
 }

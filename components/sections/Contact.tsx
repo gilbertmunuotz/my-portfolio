@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { Mail } from "lucide-react"
 
 import { Reveal } from "@/components/ui/motion/reveal"
@@ -7,64 +6,28 @@ import { Section } from "@/components/ui/section"
 
 export default function ContactSection() {
   return (
-    <Section
-      id="contact"
-      aria-labelledby="contact-heading"
-      className="scroll-mt-20"
-    >
-      <Reveal className="max-w-2xl">
+    <Section id="contact" aria-labelledby="contact-heading">
+      <Reveal>
+        <div className="surface-card bg-brand-subtle px-6 py-12 text-center sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+          <div className="mx-auto flex max-w-2xl flex-col items-center">
+            <h2 id="contact-heading" className="type-title">
+              Let&apos;s Build{" "}
+              <span className="text-brand italic">Something Great</span>
+            </h2>
 
-        <h2
-          id="contact-heading"
-          className="
-            text-4xl
-            font-bold
-            tracking-[-0.03em]
-            sm:text-5xl
-          "
-        >
-          Let&apos;s Build Something Great
-        </h2>
+            <p className="type-lead mx-auto mt-6">
+              Open to collaborations, freelance opportunities, and
+              product-focused engineering roles.
+            </p>
 
-
-        <p
-          className="
-            my-8
-            max-w-xl
-            text-base
-            leading-7
-            text-muted-foreground
-            sm:text-lg
-            sm:leading-8
-          "
-        >
-          Open to collaborations, freelance opportunities, and product-focused
-          engineering roles.
-        </p>
-
-
-        <Button
-          asChild
-          size="lg"
-          variant="brand"
-          className="
-            font-medium
-            tracking-tight
-          "
-        >
-          <Link
-            href="mailto:officialgilbert45@gmail.com"
-            className="inline-flex items-center gap-2"
-          >
-            <Mail
-              className="h-5 w-5"
-              aria-hidden
-            />
-
-            Contact Me
-          </Link>
-        </Button>
-
+            <Button asChild size="xl" variant="brand" className="mt-8 sm:mt-10">
+              <a href="mailto:officialgilbert45@gmail.com">
+                <Mail aria-hidden />
+                Contact Me
+              </a>
+            </Button>
+          </div>
+        </div>
       </Reveal>
     </Section>
   )
