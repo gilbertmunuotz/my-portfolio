@@ -7,8 +7,6 @@ import { GeistSans } from "geist/font/sans"
 import { Instrument_Serif } from "next/font/google"
 import Script from "next/script"
 
-// Display serif: used selectively (name, major section headings).
-// Instrument Serif ships a single weight (400) plus an italic.
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
@@ -53,8 +51,6 @@ export const metadata: Metadata = {
   },
 };
 
-// Colors the mobile browser UI (address bar) to match the page background.
-// Note: this follows the OS color scheme, not the in-page theme toggle.
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#FAF9F5" },
