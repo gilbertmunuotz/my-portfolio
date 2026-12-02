@@ -20,7 +20,6 @@ export default function Navbar() {
   const headerRef = React.useRef<HTMLElement>(null)
   const menuButtonRef = React.useRef<HTMLButtonElement>(null)
 
-  // Close the mobile menu on Escape or when clicking outside the header.
   React.useEffect(() => {
     if (!open) return
 
@@ -62,7 +61,6 @@ export default function Navbar() {
           Gilbert<span className="text-brand">.</span>
         </Link>
 
-        {/* Desktop links */}
         <ul className="hidden items-center gap-8 md:flex">
           {links.map((link) => (
             <li key={link.href}>
@@ -93,7 +91,6 @@ export default function Navbar() {
           </Button>
         </div>
 
-        {/* Mobile links */}
         <ul
           id="mobile-nav"
           hidden={!open}
