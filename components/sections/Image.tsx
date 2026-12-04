@@ -29,15 +29,13 @@ export default function ProfileImage() {
       transition={{ duration: 0.7, ease: "easeOut" }}
       className="flex justify-center"
     >
-      {/* py-8 on mobile gives the top and bottom chips room; removed from sm up */}
       <div className="relative mx-auto w-full max-w-sm py-8 sm:w-72 sm:py-0 lg:w-88">
-        {/* Photo (floats gently) */}
         <m.div
           animate={reduceMotion ? undefined : { y: [0, -8, 0] }}
           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
           className="relative mx-auto aspect-4/5 w-60 sm:w-full"
         >
-          {/* Flat tinted panel offset behind the photo */}
+  
           <div
             aria-hidden="true"
             className="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl border border-border bg-brand-subtle"

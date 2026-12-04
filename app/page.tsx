@@ -15,7 +15,6 @@ export default function Page() {
       <main>
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
 
-          {/* Hero Section (target of the "About" nav link) */}
           <section
             id="about"
             aria-labelledby="hero-heading"
